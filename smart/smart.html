@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Farm</title>
+    <style>
+        body { font-family: Arial; margin: 20px; background: #f0f0f0; }
+        h1 { color: #333; }
+        .card { background: white; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        input { padding: 8px; margin: 5px; width: 100%; }
+        button { padding: 8px 15px; margin: 5px 0; background: #4CAF50; color: white; border: none; cursor: pointer; }
+        .item, .sensor, .alert { background: #f9f9f9; padding: 10px; margin: 8px 0; border-left: 3px solid #4CAF50; }
+        .alert { border-left-color: #ff9800; }
+        .empty { color: #999; text-align: center; padding: 20px; }
+    </style>
+</head>
+<body>
+    <h1>🌾 Smart Farm</h1>
+    
+    <div class="card">
+        <h3>Add Crop</h3>
+        <input id="name" placeholder="Crop name"><br>
+        <input id="area" type="number" placeholder="Area (ha)"><br>
+        <input id="yield" type="number" placeholder="Expected yield"><br>
+        <button onclick="addCrop()">Add Crop</button>
+    </div>
+
+    <div class="card">
+        <h3>Crops</h3>
+        <div id="crops" class="empty">No crops</div>
+    </div>
+
+    <div class="card">
+        <h3>Sensors</h3>
+        <div id="sensors" class="empty">No data</div>
+    </div>
+
+    <div class="card">
+        <h3>Alerts</h3>
+        <div id="alerts" class="empty">All good</div>
+    </div>
+
+    <div class="card">
+        <h3>API Test</h3>
+        <button onclick="testAPI('GET /crops')">GET Crops</button>
+        <button onclick="testAPI('GET /sensors')">GET Sensors</button>
+        <button onclick="testAPI('PATCH /crops/1')">PATCH Crop</button>
+        <pre id="apiResult"></pre>
+    </div>
+
+    <script>
+        let crops = [
+            { id: 1, name: 'Wheat', area: 5, yield: 12 },
+            { id: 2, name: 'Rice', area: 3, yield: 8 }
+        ];
+        let sensors = [
+            { id: 1, crop: 'Wheat', type: 'moisture', value: 65 },
+            { id: 2, crop: 'Wheat', type: 'temp', value: 28 },
+            { id: 3, crop: 'Rice', type: 'moisture', value: 72 }
+        ];
+        let nextId = 3;
+
+        // GET /crops
+        function getCrops() {
+            return { status: 200, data: crops };
+        }
+
+        // POST /crops
+        function addCrop() {
+            const name = document.getElementById('name').value;
+            const area = document.getElementById('area').value;
+            const y = document.getElementById('yield').value;
+            if (!name || !area || !y) return alert('Fill all fields');
+            crops.push({ id: nextId++, name, area: parseFloat(area), yield: parseFloat(y) });
+            document.getElementById('name').value = '';
+            document.getElementById('area').value = '';
+            document.getElementById('yield').value = '';
+            render();
+        }
+
+        // GET /sensors
+        function getSensors() {
+            return { status: 200, data: sensors };
+        }
+
+        // PATCH /crops/:id
+        function updateCrop(id, value) {
+            const crop = crops.find(c => c.id === id);
+            if (crop) crop.yield = value;
+            return { status: 200, data: crop };
+        }
+
+        // Render
+        function render() {
+            // Crops
+            const cropList = crops.map(c => `<div class="item"><strong>${c.name}</strong> - ${c.area}ha, ${c.yield}t <button onclick="deleteCrop(${c.id})" style="padding: 3px 8px; font-size: 0.8em;">Del</button></div>`).join('');
+            document.getElementById('crops').innerHTML = cropList || '<div class="empty">No crops</div>';
+
+            // Sensors
+            const sensorList = sensors.map(s => `<div class="sensor">${s.crop} - ${s.type}: ${s.value}</div>`).join('');
+            document.getElementById('sensors').innerHTML = sensorList || '<div class="empty">No data</div>';
+
+            // Alerts
+            const alerts = sensors.filter(s => (s.type === 'moisture' && s.value < 40) || (s.type === 'temp' && s.value > 35));
+            const alertList = alerts.map(a => `<div class="alert">⚠️ ${a.crop} - ${a.type} ${a.value}</div>`).join('');
+            document.getElementById('alerts').innerHTML = alertList || '<div class="empty">All good</div>';
+        }
+
+        function deleteCrop(id) {
+            crops = crops.filter(c => c.id !== id);
+            render();
+        }
+
+        function testAPI(endpoint) {
+            let result;
+            if (endpoint === 'GET /crops') result = getCrops();
+            else if (endpoint === 'GET /sensors') result = getSensors();
+            else if (endpoint === 'PATCH /crops/1') result = updateCrop(1, 15);
+            document.getElementById('apiResult').innerHTML = JSON.stringify(result, null, 2);
+        }
+
+        render();
+    </script>
+</body>
+</body>
+</html>

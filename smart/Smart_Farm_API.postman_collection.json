@@ -1,0 +1,326 @@
+{
+  "info": {
+    "name": "Smart Farm API",
+    "description": "Collection for testing Smart Farm dashboard APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Crops",
+      "item": [
+        {
+          "name": "GET All Crops",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/crops",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "crops"]
+            },
+            "description": "Retrieve all crops from the database"
+          },
+          "response": []
+        },
+        {
+          "name": "POST Add Crop",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Maize\",\n  \"variety\": \"Hybrid-2024\",\n  \"plantingDate\": \"2025-03-01\",\n  \"area\": 4.5,\n  \"expectedYield\": 10\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/crops",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "crops"]
+            },
+            "description": "Add a new crop to the database"
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Update Crop",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedYield\": 15,\n  \"area\": 5.5\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/crops/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "crops", "1"]
+            },
+            "description": "Update crop details (yield, area, etc.)"
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Crop",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/crops/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "crops", "1"]
+            },
+            "description": "Delete a crop by ID"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sensors",
+      "item": [
+        {
+          "name": "GET All Sensors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sensors",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sensors"]
+            },
+            "description": "Retrieve all sensor data"
+          },
+          "response": []
+        },
+        {
+          "name": "GET Sensors by Crop",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sensors?cropId=1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sensors"],
+              "query": [
+                {
+                  "key": "cropId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Get sensor readings for a specific crop"
+          },
+          "response": []
+        },
+        {
+          "name": "POST Add Sensor Reading",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cropId\": 1,\n  \"type\": \"moisture\",\n  \"value\": 68,\n  \"unit\": \"%\",\n  \"timestamp\": \"2025-11-27T10:30:00Z\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sensors",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sensors"]
+            },
+            "description": "Add a new sensor reading"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Alerts",
+      "item": [
+        {
+          "name": "GET All Alerts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/alerts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "alerts"]
+            },
+            "description": "Retrieve all active alerts"
+          },
+          "response": []
+        },
+        {
+          "name": "POST Create Alert",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cropId\": 1,\n  \"type\": \"low_moisture\",\n  \"severity\": \"high\",\n  \"message\": \"Moisture level critically low\",\n  \"sensorId\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/alerts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "alerts"]
+            },
+            "description": "Create a new alert for crop condition"
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH Resolve Alert",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"resolved\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/alerts/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "alerts", "1"]
+            },
+            "description": "Mark an alert as resolved"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Data Analytics",
+      "item": [
+        {
+          "name": "GET Crop Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/stats/crops",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "stats", "crops"]
+            },
+            "description": "Get statistics for all crops"
+          },
+          "response": []
+        },
+        {
+          "name": "GET Sensor Average",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/stats/sensors?type=moisture&cropId=1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "stats", "sensors"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "moisture"
+                },
+                {
+                  "key": "cropId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Get average sensor readings"
+          },
+          "response": []
+        },
+        {
+          "name": "GET Alert Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/stats/alerts?timeframe=week",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "stats", "alerts"],
+              "query": [
+                {
+                  "key": "timeframe",
+                  "value": "week"
+                }
+              ]
+            },
+            "description": "Get alert summary for specified timeframe"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "crop_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "sensor_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "alert_id",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}
